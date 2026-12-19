@@ -6,8 +6,6 @@ on:
   push:
     branches:
       - main
-  # The sync workflow dispatches this run for its pull request, because pull
-  # requests opened with GITHUB_TOKEN do not start pull_request workflows.
   workflow_dispatch:
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}

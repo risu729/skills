@@ -79,8 +79,11 @@ later and Git are the only requirements.
 
 ## Repository settings the workflows rely on
 
-- Actions: "Allow GitHub Actions to create and approve pull requests" on, so
-  `sync.yml` can open its pull request with `GITHUB_TOKEN`.
+- Keep the default workflow token read-only with PR creation and approval
+  disabled. The sync job uses a dedicated GitHub App installed only here
+  with Contents and Pull requests write. Store its client ID in the
+  `SYNC_APP_CLIENT_ID` variable and its key in the `SYNC_APP_PRIVATE_KEY`
+  secret. App pushes and pull requests trigger CI and CodeQL automatically.
 - Pull requests: squash merging only, auto-merge allowed.
 - Ruleset on `main`: pull request with no required approvals, signed commits
   (GitHub signs squash merges), linear history, and the `CI Check` and CodeQL
