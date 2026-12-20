@@ -54,10 +54,10 @@ reported there, never copied. If upstream already matches `main`, an open sync
 pull request is closed.
 
 The pull request merges automatically once `CI Check` passes only when every
-changed file is Markdown or a license file. This includes a sync that changes no
-mirrored file and only moves the locked upstream commits, because upstream changed
-files outside the mirrored skills. Any other change, such as a script, turns auto-merge
-off and waits for a person to review the compare links.
+changed file is Markdown or a license file. That includes a sync that changes no
+mirrored file and only moves the locked upstream commits, which happens when
+upstream changed only files outside the mirrored skills. Any other change, such as
+a script, turns auto-merge off and waits for a person to review the compare links.
 
 `CI Check` runs `scripts/skills.py check --upstream`. It fails when:
 

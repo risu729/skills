@@ -420,6 +420,8 @@ def summary_text(
             lines.append(f"- {source['repo']}: `{after[:7]}`" + (" (unchanged)" if before else ""))
     lines += ["", f"Changed files: {len(changed)}", ""]
     lines += [f"- `{f}`" for f in changed[:100]]
+    if not changed:
+        lines.append("No mirrored file changed; only the locked upstream commits moved.")
     if len(changed) > 100:
         lines.append(f"- … and {len(changed) - 100} more")
     if not review_free:
