@@ -383,7 +383,8 @@ def cmd_update(summary: Path | None, auto_merge_flag: Path | None) -> None:
     NOTICE_FILE.write_text(notice_text(sources, commits), encoding="utf-8")
     check_manifests()
     changed = changed_files(old, lock)
-    review_free = bool(changed) and all(REVIEW_FREE.search(f) for f in changed)
+    # A sync that only moves locked commits, with no mirrored file changed, is review-free.
+    review_free = all(REVIEW_FREE.search(f) for f in changed)
     if summary:
         summary.write_text(
             summary_text(sources, old, lock, unlisted, changed, review_free), encoding="utf-8"
