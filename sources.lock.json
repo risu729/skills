@@ -8,7 +8,7 @@
     "openai": {
       "repo": "openai/plugins",
       "branch": "main",
-      "commit": "9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4"
+      "commit": "84267b5457bcc380c35113b68caf6599099c31b5"
     },
     "mattpocock": {
       "repo": "mattpocock/skills",
